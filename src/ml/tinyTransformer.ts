@@ -517,15 +517,16 @@ export class TinyTransformer {
     return batches > 0 ? lossSum / batches : 0;
   }
 
-  /** Project learned token embeddings (excluding <BOS>) onto 2 principal axes via power iteration */
+  /** Project learned output word embeddings (Wout, excluding <BOS>) onto 2 principal axes via power iteration */
   projectEmbeddings2D(): { word: string; id: number; x: number; y: number }[] {
     const ids = Array.from({ length: this.vocabSize - 1 }, (_, i) => i + 1);
     const D = this.dModel;
+    const embSource = this.Wout;
     const mean = new Array(D).fill(0);
     for (const id of ids) {
-      for (let d = 0; d < D; d++) mean[d] += this.tokEmb[id][d] / ids.length;
+      for (let d = 0; d < D; d++) mean[d] += embSource[id][d] / ids.length;
     }
-    const centered = ids.map((id) => this.tokEmb[id].map((v, d) => v - mean[d]));
+    const centered = ids.map((id) => embSource[id].map((v, d) => v - mean[d]));
 
     // Covariance matrix C = X^T X
     const cov = zeros2D(D, D);
@@ -583,10 +584,10 @@ export class TinyTransformer {
     }));
   }
 
-  /** Cosine similarity between two token embeddings */
+  /** Cosine similarity between two learned output word embeddings */
   cosineSimilarity(idA: number, idB: number): number {
-    const a = this.tokEmb[idA];
-    const b = this.tokEmb[idB];
+    const a = this.Wout[idA];
+    const b = this.Wout[idB];
     let dot = 0;
     let na = 0;
     let nb = 0;

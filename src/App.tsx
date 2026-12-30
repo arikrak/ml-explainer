@@ -49,10 +49,10 @@ const PAGE_HASH: Record<GuidePage, string> = {
 };
 
 const PAGE_TITLE: Record<GuidePage, string> = {
-  classic: 'How Machine Learning Works — Part 1: Classic ML',
-  neural: 'How Neural Networks Work — Part 2: Deep Learning',
-  llms: 'How LLMs Work — Part 3: Large Language Models',
-  post: 'Beyond Next-Token Prediction — Part 4: RLHF, Reasoning & Agents',
+  classic: 'How AI Works — Part 1: Classic ML',
+  neural: 'How AI Works — Part 2: Neural Networks',
+  llms: 'How AI Works — Part 3: Large Language Models',
+  post: 'How AI Works — Part 4: Beyond Next-Token Prediction',
 };
 
 export function App() {
@@ -121,7 +121,7 @@ export function App() {
               }}
             >
               <span className="brand-dot" aria-hidden="true" />
-              How ML Works
+              How AI Works
             </a>
 
             <div className="segmented" role="group" aria-label="Guide parts">
@@ -175,7 +175,9 @@ export function App() {
       </header>
 
       <main id="main-content" className="essay-main">
-        {page === 'classic' && <Tab1ClassicML onGoToNeuralNets={() => navigateToPage('neural')} />}
+        {page === 'classic' && (
+          <Tab1ClassicML onNavigatePage={navigateToPage} />
+        )}
         {page === 'neural' && (
           <Tab2NeuralNets
             onGoToClassic={() => navigateToPage('classic')}

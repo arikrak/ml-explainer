@@ -68,6 +68,12 @@ export function Part3PostTraining({ onGoToPart2 }: Part3PostTrainingProps) {
             that score high while degrading into nonsense. The <strong>KL penalty</strong> acts like
             an elastic tether keeping the policy close to coherent language from the base model.
           </p>
+          <h4>What is DPO (Direct Preference Optimization)?</h4>
+          <p>
+            DPO achieves the same KL-regularized preference goal mathematically without training a
+            separate Reward Model at all: it updates the LLM directly on chosen-vs-rejected response
+            pairs, making preference tuning simpler and cheaper to run.
+          </p>
           <h4>Why does "AI voice" (bullet lists, throat-clearing, em dashes) happen?</h4>
           <p>
             It isn't an inherent property of Transformers — it's the fingerprint of what generic
@@ -113,7 +119,7 @@ export function Part3PostTraining({ onGoToPart2 }: Part3PostTrainingProps) {
         <GoDeeper title="GRPO, Lean Proof Checkers &amp; Why Test-Time Compute Matters">
           <h4>How does GRPO (used in models like DeepSeek-R1) work?</h4>
           <p>
-            Notice how Stage 8B sampled 6 attempts for the same problem and compared each attempt's
+            Notice how Stage 2B sampled 6 attempts for the same problem and compared each attempt's
             pass/fail score against the group's average — reinforcing the winners and penalizing the
             losers. That exact "compare attempts within a group" trick (<em>Group Relative Policy
             Optimization</em>) eliminates needing a separate value-estimator network, making RLVR
@@ -195,7 +201,7 @@ export function Part3PostTraining({ onGoToPart2 }: Part3PostTrainingProps) {
           <div className="takeaway-card">
             <h3>The same learning engine, smarter targets</h3>
             <p>
-              From Level 1's U-shaped loss valley to Level 8's RLVR reasoning models, the underlying
+              From Part 1's U-shaped loss valley to Part 4's RLVR reasoning models, the underlying
               mechanism is still nudging weights downhill from feedback — what evolved is{' '}
               <em>what</em> we grade (next word → human preference → objective verifiable checks).
             </p>

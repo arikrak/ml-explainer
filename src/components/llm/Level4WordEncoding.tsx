@@ -195,21 +195,21 @@ export function Level4WordEncoding() {
             aria-pressed={stage === '4a'}
             onClick={() => setStage('4a')}
           >
-            4A. Why Regular Nets Break
+            1A. Why Regular Nets Break
           </button>
           <button
             type="button"
             aria-pressed={stage === '4b'}
             onClick={() => setStage('4b')}
           >
-            4B. Word Embeddings (Meaning Map)
+            1B. Word Embeddings (Meaning Map)
           </button>
           <button
             type="button"
             aria-pressed={stage === '4c'}
             onClick={() => setStage('4c')}
           >
-            4C. Positional Encoding (Word Order)
+            1C. Positional Encoding (Word Order)
           </button>
         </div>
 
@@ -262,7 +262,7 @@ export function Level4WordEncoding() {
             {!tourActive && (
             <div className="try-banner">
               <span>
-                <strong>Hit the limit:</strong> In Part 1, every image had a fixed 8×8 grid of
+                <strong>Hit the limit:</strong> In Part 2, every image had a fixed 8×8 grid of
                 pixels. Language breaks that assumption in two big ways: <strong>word order</strong>{' '}
                 flips the meaning completely, and <strong>sentence length</strong> keeps changing.
                 Try both tests below!
@@ -588,7 +588,7 @@ export function Level4WordEncoding() {
                     Learned Embedding Vector ({model.dModel} numbers · Blue = positive, Coral =
                     negative)
                   </div>
-                  <MiniVectorBars values={model.tokEmb[selectedId]} />
+                  <MiniVectorBars values={model.Wout[selectedId]} />
                 </div>
 
                 <div>

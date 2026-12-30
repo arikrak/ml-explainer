@@ -217,10 +217,10 @@ export function Level8ReasoningRLVR() {
       <div className="workbench-header">
         <div className="segmented" role="group" aria-label="Reasoning and RLVR stages">
           <button type="button" aria-pressed={stage === '8a'} onClick={() => setStage('8a')}>
-            8A. Thinking &amp; Backtracking
+            2A. Thinking &amp; Backtracking
           </button>
           <button type="button" aria-pressed={stage === '8b'} onClick={() => setStage('8b')}>
-            8B. Live RLVR &amp; Test-Time Compute
+            2B. Live RLVR &amp; Test-Time Compute
           </button>
         </div>
 
@@ -491,7 +491,7 @@ export function Level8ReasoningRLVR() {
                       Live RLVR Policy ({domain === 'math' ? 'Math' : 'Code'} · Step {rlvr.step}/45)
                     </h3>
                     <div className="canvas-panel-sub">
-                      Watch careful verification emerge purely from pass/fail rewards
+                      Simulated over 4 reasoning strategies with real GRPO pass/fail policy updates
                     </div>
                   </div>
                 </div>

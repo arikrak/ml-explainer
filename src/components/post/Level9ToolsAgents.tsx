@@ -141,10 +141,10 @@ export function Level9ToolsAgents() {
       <div className="workbench-header">
         <div className="segmented" role="group" aria-label="Tools and agentic stages">
           <button type="button" aria-pressed={stage === '9a'} onClick={() => setStage('9a')}>
-            9A. Memory vs. Search (RAG) &amp; Code Tool
+            3A. Memory vs. Search (RAG) &amp; Code Tool
           </button>
           <button type="button" aria-pressed={stage === '9b'} onClick={() => setStage('9b')}>
-            9B. Inside the Agentic Loop (Model vs. Harness)
+            3B. Inside the Agentic Loop (Model vs. Harness)
           </button>
         </div>
 

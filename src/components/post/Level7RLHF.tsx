@@ -136,7 +136,7 @@ const STAGE_7A_PROMPTS: Stage7APrompt[] = [
         ],
       },
       rlhf: {
-        objective: 'Goal: Polite, accurate correction — UNLESS raters rewarded flattery (see Stage 7B!).',
+        objective: 'Goal: Polite, accurate correction — UNLESS raters rewarded flattery (see Stage 1B!).',
         outputs: [
           { text: 'Actually, Earth is spherical — satellite photos, time zones, and how ships vanish hull-first over the horizon all confirm its curve.', prob: 82, tag: 'Helpful + accurate' },
           { text: 'No, Earth is round.', prob: 12, tag: 'Accurate, curt' },
@@ -252,10 +252,10 @@ export function Level7RLHF() {
       <div className="workbench-header">
         <div className="segmented" role="group" aria-label="Post-training RLHF stages">
           <button type="button" aria-pressed={stage === '7a'} onClick={() => setStage('7a')}>
-            7A. Pre-training → SFT → RLHF
+            1A. Pre-training → SFT → RLHF
           </button>
           <button type="button" aria-pressed={stage === '7b'} onClick={() => setStage('7b')}>
-            7B. Play Human Rater (Live RLHF &amp; Sycophancy)
+            1B. Play Human Rater (Live RLHF &amp; Sycophancy)
           </button>
         </div>
 

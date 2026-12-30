@@ -41,10 +41,10 @@ export function Tab2NeuralNets({ onGoToClassic, onGoToLLMs }: Tab2NeuralNetsProp
           <p className="chapter-kicker">Level 1 · Neurons, Layers &amp; Activation Functions</p>
           <h2>Bending straight lines into complex shapes</h2>
           <p>
-            A single neuron is just the linear model from Part 1: multiply inputs by tunable weights
-            and add them up. Stacking multiple linear neurons still only draws a straight line — the
-            secret ingredient is an <strong>activation function</strong> (like <em>ReLU</em>, which
-            turns negative values into zero).
+            A single neuron is just the linear model from Part 1: multiply inputs by tunable
+            weights, add them up (plus a bias offset). Stacking multiple linear neurons still only
+            draws a straight line — the secret ingredient is an <strong>activation function</strong>{' '}
+            (like <em>ReLU</em>, which turns negative values into zero).
           </p>
           <p>
             That tiny non-linear bend lets each hidden neuron draw one folded cut, and lets later

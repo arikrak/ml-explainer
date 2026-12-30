@@ -1,4 +1,4 @@
-# How Machine Learning Works — Interactive Visual Guide
+# How AI Works — Interactive Visual Guide
 
 A 100% browser-based interactive visual explainer walking through modern AI in four progressive parts (12 interactive labs, zero backend required):
 

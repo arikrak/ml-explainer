@@ -142,14 +142,14 @@ export function Level5SelfAttention() {
             aria-pressed={stage === '5a'}
             onClick={() => setStage('5a')}
           >
-            5A. Jumping Past Distractors (Live LLM)
+            2A. Jumping Past Distractors (Live LLM)
           </button>
           <button
             type="button"
             aria-pressed={stage === '5b'}
             onClick={() => setStage('5b')}
           >
-            5B. How Context Shifts Word Meaning
+            2B. How Context Shifts Word Meaning
           </button>
         </div>
 

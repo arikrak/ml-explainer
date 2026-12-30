@@ -4,13 +4,136 @@ import { Level3Clustering } from '../components/classic/Level3Clustering';
 import { GoDeeper } from '../components/shared/GoDeeper';
 
 interface Tab1ClassicMLProps {
-  onGoToNeuralNets: () => void;
+  onNavigatePage: (page: 'classic' | 'neural' | 'llms' | 'post') => void;
 }
 
-export function Tab1ClassicML({ onGoToNeuralNets }: Tab1ClassicMLProps) {
+const GUIDE_ROADMAP: {
+  page: 'classic' | 'neural' | 'llms' | 'post';
+  part: string;
+  title: string;
+  summary: string;
+}[] = [
+  {
+    page: 'classic',
+    part: 'Part 1',
+    title: 'Classic ML',
+    summary: 'Fitting lines & curves, Yes/No probabilities (Logistic Regression), and unlabeled clustering.',
+  },
+  {
+    page: 'neural',
+    part: 'Part 2',
+    title: 'Neural Nets',
+    summary: 'Bending boundaries with activations, slow-motion backpropagation, and multi-layer visual concepts.',
+  },
+  {
+    page: 'llms',
+    part: 'Part 3',
+    title: 'LLMs',
+    summary: 'Word & position embeddings, self-attention, and a live Tiny LLM generalizing to unseen phrases.',
+  },
+  {
+    page: 'post',
+    part: 'Part 4',
+    title: 'Beyond Next-Token',
+    summary: 'RLHF & sycophancy, verifiable reasoning (RLVR) & test-time compute, and agentic tool loops.',
+  },
+];
+
+export function Tab1ClassicML({ onNavigatePage }: Tab1ClassicMLProps) {
   return (
     <article id="top">
-      <section className="hero">
+      {/* Overall Guide Intro Banner across all 4 tabs */}
+      <section
+        aria-label="Guide overview"
+        style={{
+          maxWidth: 920,
+          margin: '2rem auto 0',
+          padding: '1.5rem 1.65rem',
+          borderRadius: 16,
+          background: 'linear-gradient(135deg, #f8fbff 0%, #ffffff 65%)',
+          border: '1px solid #dbeafe',
+          boxShadow: '0 6px 24px -14px rgba(37, 99, 235, 0.14)',
+        }}
+      >
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'baseline',
+            justifyContent: 'space-between',
+            gap: '0.75rem',
+            flexWrap: 'wrap',
+            marginBottom: '0.45rem',
+          }}
+        >
+          <span className="hero-eyebrow" style={{ marginBottom: 0 }}>
+            How AI Works · 4-Part Interactive Guide
+          </span>
+          <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 500 }}>
+            12 live browser labs · No math background required
+          </span>
+        </div>
+        <p style={{ margin: '0.35rem 0 1rem', fontSize: '0.97rem', color: '#334155', lineHeight: 1.6 }}>
+          This interactive guide builds intuition for modern AI from the ground up — starting with
+          fitting a single straight line and building step by step to neural networks, Large Language
+          Models, reasoning models, and tool-using agents. Start below with Part 1, or jump straight
+          to any tab:
+        </p>
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))',
+            gap: '0.65rem',
+          }}
+        >
+          {GUIDE_ROADMAP.map((item) => {
+            const isCurrent = item.page === 'classic';
+            return (
+              <button
+                key={item.page}
+                type="button"
+                onClick={() => {
+                  if (isCurrent) {
+                    document.getElementById('part-1-intro')?.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    onNavigatePage(item.page);
+                  }
+                }}
+                style={{
+                  textAlign: 'left',
+                  padding: '0.7rem 0.8rem',
+                  borderRadius: 10,
+                  border: isCurrent ? '1.5px solid #2563eb' : '1px solid #e2e8f0',
+                  background: isCurrent ? '#eff6ff' : '#ffffff',
+                  cursor: 'pointer',
+                  fontFamily: 'inherit',
+                  transition: 'border-color 140ms ease, box-shadow 140ms ease',
+                }}
+              >
+                <div
+                  style={{
+                    fontSize: '0.7rem',
+                    fontWeight: 700,
+                    textTransform: 'uppercase',
+                    letterSpacing: '0.06em',
+                    color: isCurrent ? '#1d4ed8' : '#64748b',
+                    marginBottom: 2,
+                  }}
+                >
+                  {item.part} {isCurrent ? '· You are here' : '→'}
+                </div>
+                <div style={{ fontSize: '0.9rem', fontWeight: 700, color: '#0f172a', marginBottom: 3 }}>
+                  {item.title}
+                </div>
+                <div style={{ fontSize: '0.77rem', color: '#475569', lineHeight: 1.45 }}>
+                  {item.summary}
+                </div>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="part-1-intro" className="hero" style={{ paddingTop: '2.5rem' }}>
         <span className="hero-eyebrow">Part 1 · Classic Machine Learning</span>
         <h1>How Machines Learn Patterns From Data</h1>
         <p className="hero-lead">
@@ -50,7 +173,8 @@ export function Tab1ClassicML({ onGoToNeuralNets }: Tab1ClassicMLProps) {
             Finding the best line now becomes a simple game: adjust the line's knob (its{' '}
             <em>slope</em>) until the Loss hits the bottom of the U-shaped valley. That automatic
             downhill walk — checking which direction slopes downward and taking a step — is{' '}
-            <strong>Gradient Descent</strong>, the exact learning engine behind all modern AI.
+            <strong>Gradient Descent</strong>, the core optimization engine behind neural networks
+            and modern AI.
           </p>
         </div>
 
@@ -234,7 +358,7 @@ export function Tab1ClassicML({ onGoToNeuralNets }: Tab1ClassicMLProps) {
               through backpropagation in slow motion, and peek inside a multi-layer vision network.
             </span>
           </div>
-          <button type="button" className="btn btn-primary" onClick={onGoToNeuralNets}>
+          <button type="button" className="btn btn-primary" onClick={() => onNavigatePage('neural')}>
             Continue to Part 2: Neural Nets →
           </button>
         </div>
